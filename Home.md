@@ -3,5 +3,5 @@ Welcome to the digital-brain wiki!
 # Modules
 Here presented a list of modules
 ## Core
-* digitalBrain.core.localization
+* [Localization module](https://github.com/aleksey-leontiev/digital-brain/wiki/Localization-module)
 
