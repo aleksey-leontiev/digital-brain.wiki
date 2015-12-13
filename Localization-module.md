@@ -1,35 +1,36 @@
-# Info
-```js
-info: {
-  id:          "digitalBrain.core.localization",
-  version:     "0.1",
-  author:      "Alexey Leontiev",
-  description: "It provides localization functionality."
-}
-```
+# Localization Module
+It provides functionality for translation into other languages.
 
-# Config
-```js
-config: {
-  locale: undefined
-}
-```
+# Configuration
+| Name   | Default Value | Description                                   |
+|--------|---------------|-----------------------------------------------|
+| locale | undefined     | provides locale value for example: ru, en, gb |
 
 # API
+| Name               | Description                                  |
+|--------------------|----------------------------------------------|
+| l10n.locale        | returns current locale                       |
+| l10n.get(fileName) | returns hash of strings for specified locale |
+
+# Example
+module.js
 ```js
-l10n: {
-    locale: getLocale(),
-    get: function(fileName) { return get(data.rootPath + fileName) }
+function init(api) {
+  api.views.commitToPanel("assets/view.html", {
+    t: api.l10n.get("assets/translation.json")
+  })
 }
 ```
 
-# Example
-```js
-api.views.commitToPanel("assets/view.html", {
-  t: api.l10n.get("assets/translation.json")
-})
-```
-
+assets/view.html
 ```html
 <h1>{{t.title}}</h1>
+```
+
+assets/translation.json
+```js
+{
+  "ru": { "title": "Заголовок" },
+  "en": { "title": "Title" }
+}
 ```
